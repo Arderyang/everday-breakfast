@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: deryang-smart-fridge
+    runtime: python
+    plan: free
+    region: singapore
+    branch: migration/supabase-render
+    buildCommand: pip install -r requirements-v1.txt && python -m py_compile breakfast_v1.py fridge_db.py fridge_render.py
+    startCommand: streamlit run fridge_render.py --server.address 0.0.0.0 --server.port $PORT --client.showErrorDetails none
+    healthCheckPath: /_stcore/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.14.3
+      - key: DATABASE_URL
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        sync: false
